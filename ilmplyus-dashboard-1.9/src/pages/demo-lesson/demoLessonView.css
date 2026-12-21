@@ -1,0 +1,34 @@
+/* Demo dars «Ko'rish» oynasidagi lidlar ro'yxati va davomati (1.9, audit 1.3). */
+.dlv-lids {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dlv-lid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f4f6f8;
+  font-size: 14px;
+}
+
+.dlv-lid-name {
+  flex: 1 1 180px;
+}
+
+.dlv-lid-phone {
+  color: #555;
+  white-space: nowrap;
+}
+
+.dlv-lid-unmarked {
+  color: #888;
+  font-size: 13px;
+}

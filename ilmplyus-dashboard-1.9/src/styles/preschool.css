@@ -1,0 +1,705 @@
+/*
+ * Maktabga tayyorlov bo'limi: ta'lim narxi oynasi (`pp-`) va davomat jurnali (`pa-`).
+ * Admin va User ilovalarida bir xil fayl; ko'rinishi guruh oynasi bilan bir xil (navy, radius 15, markazda tugmalar).
+ * Faqat User'dagi `.pp-page` (sahifa ildizi) Admin faylida yo'q — u yerda sahifa sarlavhasi o'z qatlamida.
+ */
+
+/* ── Sahifa ildizi (User) ──
+ * Chap/o'ng chetlarni `index.css`dagi umumiy gutter beradi; tepa masofa har sahifada o'zida (Jarimalar `.pen-container`,
+ * Kunlik kassa `.dcr-container` kabi 50px). Planshet/telefonda uni `consistency.css` `.list-page` qoidasi kamaytiradi. */
+.pp-page {
+  margin-top: 50px !important;
+  padding-bottom: 34px;
+}
+
+/* ── Narx: tasdiqlash holati va amal tugmalari ── */
+.pp-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef1f5;
+  color: #475569;
+  font-family: noto-m, sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pp-status--approved {
+  background: #eaf7ee;
+  color: #14733f;
+}
+
+.pp-status--pending {
+  background: #fff4e0;
+  color: #a35f00;
+}
+
+.pp-status--rejected {
+  background: #fdeceb;
+  color: #a12018;
+}
+
+.pp-status--cancelled,
+.pp-status--inactive {
+  background: #eef1f5;
+  color: #64748b;
+}
+
+.pp-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pp-act {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d9dee5;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pp-act--approve {
+  border-color: #b7e1c5;
+  color: #14733f;
+}
+
+.pp-act--approve:hover {
+  background: #eaf7ee;
+}
+
+.pp-act--status {
+  border-color: #c9d6e6;
+  color: #003366;
+}
+
+.pp-act--status:hover {
+  background: #eef3fa;
+}
+
+/* «Faol» belgisi (narx formasi) — `.pp-field input` qoidalaridan tashqarida, cho'zilmasin */
+.pp-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: noto-m, sans-serif;
+  font-size: 14px;
+  color: #003366;
+}
+
+.pp-check-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.pp-check-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #003366;
+  cursor: pointer;
+}
+
+/* Tahrirlashda narx qayta tasdiqlanishi haqida ogohlantirish */
+.pp-note {
+  padding: 10px 12px;
+  border: 1px solid #f3dcae;
+  border-radius: 12px;
+  background: #fff8e8;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #8a5a00;
+}
+
+/* ── Umumiy oyna (narx formasi, bitta belgini o'zgartirish) ── */
+.pp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.pp-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 28px 32px 32px;
+  background: #fff;
+  border: 1px solid #003366;
+  border-radius: 14px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+  color: #003366;
+}
+
+.pp-modal--wide {
+  max-width: 720px;
+}
+
+.pp-title {
+  margin: 0 0 22px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #eef0f3;
+  text-align: center;
+  font-family: noto-b, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #003366;
+}
+
+.pp-sub {
+  margin: -10px 0 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #8b97a7;
+}
+
+.pp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pp-field > label {
+  font-family: noto-m, sans-serif;
+  font-size: 14px;
+  color: #003366;
+}
+
+.pp-field select,
+.pp-field input,
+.pp-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  font-family: noto-m, sans-serif;
+  font-size: 14px;
+  color: #003366;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pp-field select,
+.pp-field input {
+  height: 42px;
+}
+
+.pp-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.pp-field select:focus,
+.pp-field input:focus,
+.pp-field textarea:focus {
+  border-color: #003366;
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+.pp-field input[readonly] {
+  background: #f4f6f9;
+  color: #475569;
+  cursor: default;
+}
+
+.pp-field--invalid select,
+.pp-field--invalid input {
+  border-color: #d93025;
+}
+
+.pp-hint {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #8b97a7;
+}
+
+.pp-error {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  color: #d93025;
+}
+
+.pp-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.pp-btn {
+  min-height: 47px;
+  padding: 10px 24px;
+  border-radius: 15px;
+  font-family: noto-m, sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.pp-btn--primary {
+  background: #003366;
+  border: 0;
+  color: #fff;
+}
+
+.pp-btn--primary:hover:not(:disabled) {
+  background: #00254d;
+}
+
+.pp-btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pp-btn--cancel {
+  background: #fff;
+  border: 2px solid #666;
+  color: #666;
+}
+
+.pp-btn--cancel:hover {
+  background: #f6f7f9;
+}
+
+.pp-btn--danger {
+  background: #fff;
+  border: 2px solid #d93025;
+  color: #d93025;
+}
+
+.pp-btn--danger:hover {
+  background: #fdecea;
+}
+
+/* Narx qatoridagi miqdor */
+.pp-money {
+  font-family: noto-b, sans-serif;
+  white-space: nowrap;
+}
+
+/* ── Davomat jurnali ─────────────────────────────────────────────────────── */
+.pj-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 14px;
+  margin: 16px 0;
+}
+
+.pj-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pj-filter > label {
+  font-size: 12px;
+  color: #8b97a7;
+}
+
+.pj-filter select,
+.pj-filter input {
+  height: 40px;
+  min-width: 170px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  background: #fff;
+  border: 1.5px solid #dde1e7;
+  border-radius: 10px;
+  font-family: noto-m, sans-serif;
+  font-size: 14px;
+  color: #1a2332;
+  outline: none;
+}
+
+.pj-filter select:focus,
+.pj-filter input:focus {
+  border-color: #003366;
+}
+
+.pj-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #1a2332;
+}
+
+.pj-info strong {
+  font-family: noto-b, sans-serif;
+  color: #003366;
+}
+
+.pj-info a {
+  color: #22a7f0;
+}
+
+.pj-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.pj-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pj-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: #8b97a7;
+}
+
+.pj-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
+}
+
+.pj-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.pj-table th,
+.pj-table td {
+  padding: 6px 3px;
+  border-bottom: 1px solid #eef0f3;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.pj-table thead th {
+  background: #f4f7fb;
+  font-family: noto-sb, sans-serif;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.pj-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pj-table .pj-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 260px;
+  max-width: 380px;
+  padding: 6px 12px;
+  background: #fff;
+  border-right: 1px solid #e3e8ef;
+  text-align: left;
+}
+
+.pj-table thead .pj-name {
+  background: #f4f7fb;
+  z-index: 3;
+}
+
+.pj-student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pj-student-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pj-name b {
+  display: block;
+  /* Ism-familiya TO'LIQ chiqadi (uzun bo'lsa keyingi qatorga o'tadi) */
+  font-family: noto-sb, sans-serif;
+  font-size: 13px;
+  color: #003366;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Tartib raqami (qator boshida) */
+.pj-num {
+  flex: none;
+  min-width: 22px;
+  font-family: noto-sb, sans-serif;
+  font-size: 12px;
+  text-align: right;
+  color: #64748b;
+}
+
+.pj-num--head {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.pj-name small {
+  color: #8b97a7;
+  font-size: 11px;
+}
+
+.pj-name--left {
+  opacity: 0.6;
+}
+
+.pj-day {
+  min-width: 34px;
+}
+
+.pj-day small {
+  display: block;
+  font-family: noto-r, sans-serif;
+  font-size: 10px;
+  color: #8b97a7;
+}
+
+.pj-day--weekend {
+  background: #f8f9fb;
+}
+
+.pj-table thead .pj-day--weekend {
+  background: #eef1f6;
+  color: #9aa3b0;
+}
+
+.pj-day--today {
+  box-shadow: inset 0 -2px 0 #fe9100;
+}
+
+.pj-cell {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px dashed #d5dbe5;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1;
+  color: #003366;
+  cursor: pointer;
+}
+
+.pj-cell:hover:not(:disabled) {
+  border-color: #003366;
+}
+
+.pj-cell:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Ruxsat cheklovi sabab bloklangan katak (o'tgan sana / saqlangan belgi) — belgi o'qilishi uchun xiralik kamroq */
+.pj-cell--locked:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pj-cell--present,
+.pj-dot--present {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+}
+
+.pj-cell--absent,
+.pj-dot--absent {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.pj-cell--late,
+.pj-dot--late {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #d97706;
+}
+
+.pj-cell--reason,
+.pj-dot--reason {
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
+}
+
+.pj-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.pj-sum {
+  min-width: 40px;
+  font-family: noto-b, sans-serif;
+}
+
+.pj-pay {
+  min-width: 150px;
+  padding: 6px 12px;
+  text-align: left;
+}
+
+.pj-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: noto-sb, sans-serif;
+  font-size: 12px;
+}
+
+.pj-badge--paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pj-badge--partial {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pj-badge--unpaid {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.pj-pay small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #8b97a7;
+}
+
+/* Bitta belgini o'zgartirish oynasi */
+.pj-statuses {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.pj-status-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1.5px solid #dde1e7;
+  border-radius: 12px;
+  font-family: noto-m, sans-serif;
+  font-size: 14px;
+  color: #1a2332;
+  cursor: pointer;
+}
+
+.pj-status-btn:hover:not(:disabled) {
+  border-color: #003366;
+}
+
+.pj-status-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pj-status-btn--on {
+  border-color: #003366;
+  box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.12);
+}
+
+@media (max-width: 860px) {
+  .pj-legend {
+    margin-left: 0;
+  }
+
+}
+
+/* Telefon: pastdan chiqadigan «sheet» */
+@media (max-width: 640px) {
+  .pp-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .pp-modal {
+    max-width: 100%;
+    max-height: 92vh;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .pp-title {
+    font-size: 18px;
+  }
+
+  .pp-actions {
+    flex-direction: column-reverse;
+  }
+
+  .pp-btn {
+    width: 100%;
+  }
+
+  .pp-field select,
+  .pp-field input,
+  .pp-field textarea,
+  .pj-filter select,
+  .pj-filter input {
+    font-size: 16px;
+  }
+
+  .pj-filter {
+    flex: 1 1 100%;
+  }
+
+  .pj-filter select,
+  .pj-filter input {
+    width: 100%;
+  }
+
+  .pj-table .pj-name {
+    min-width: 150px;
+  }
+}

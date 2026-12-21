@@ -1,0 +1,43 @@
+/* Sana oralig'i tanlovchisi — `DateInput` kalendari uslublari ustiga faqat oraliq belgilari. */
+
+.date-range-picker .date-input__field {
+  text-overflow: ellipsis;
+}
+
+/* Oraliq bir butun tasma bo'lib ko'rinsin — kunlar orasida ustun bo'shlig'i yo'q. */
+.date-range-picker__calendar .date-input__grid {
+  column-gap: 0;
+}
+
+.date-range-picker__calendar .date-input__grid .date-input__day--in-range {
+  border-radius: 0;
+  background: #dbeafe;
+}
+
+.date-range-picker__calendar .date-input__grid .date-input__day--in-range:hover {
+  background: #bfdbfe;
+}
+
+.date-range-picker__calendar .date-input__grid .date-input__day--selected,
+.date-range-picker__calendar .date-input__grid .date-input__day--selected:hover {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+.date-range-picker__calendar .date-input__grid .date-input__day--range-start {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.date-range-picker__calendar .date-input__grid .date-input__day--range-end {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.date-range-picker__hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: #64748b;
+}

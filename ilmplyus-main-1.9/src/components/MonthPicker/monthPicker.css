@@ -1,0 +1,108 @@
+/* Oy tanlagich (`components/MonthPicker`) — «Xodim davomati»dagi `.month-picker-*` oynasi bilan bir xil
+   (attendanceTime.css). Klasslar `mnp-` prefiksli: o'sha fayl faqat Xodim davomati sahifasi bilan yuklanadi.
+   DIQQAT: ilgari `mpk-` edi — u `MultiPicker`ning prefiksi (`.mpk { width: 100% }`). Buildda barcha CSS bitta
+   faylga yig'iladi (cssCodeSplit: false) va oy tanlagich panelda butun qatorni egallab, oy tugmalarini buzardi.
+   Yangi prefiks olishdan oldin boshqa CSS'da bandligini tekshiring. */
+
+.mnp {
+  position: relative;
+}
+
+.mnp-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  min-width: 240px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.mnp-year-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mnp-year-nav {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.mnp-year-nav:hover:not(:disabled) {
+  background: #00509e;
+}
+
+.mnp-year-nav:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mnp-year-select {
+  padding: 3px 8px;
+  border: 1px solid #dde3ed;
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-family: noto-b, sans-serif;
+  font-size: 15px;
+  color: #1a2340;
+  cursor: pointer;
+}
+
+.mnp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.mnp-month {
+  padding: 7px 4px;
+  border: 1px solid #dde3ed;
+  border-radius: var(--radius-md);
+  background: #f5f7fb;
+  font-family: noto-sb, sans-serif;
+  font-size: 12px;
+  color: #1a2340;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.mnp-month:hover,
+.mnp-month--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Ochiq paytda tugma ajralib tursin (Xodim davomatidagi kabi oq chegara). */
+.mnp > button.is-open {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+
+/* Tor ekranda oyna chap chetdan chiqib ketmasin. */
+@media (max-width: 640px) {
+  .mnp-dropdown {
+    left: 0;
+    transform: none;
+  }
+}

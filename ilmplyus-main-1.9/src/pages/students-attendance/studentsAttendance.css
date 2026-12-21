@@ -1,0 +1,828 @@
+:root {
+  /* `--primary-color`/`--weekdays-text-color` endi `index.css`dagi umumiy
+     tokenlarga bog'langan — qiymat bitta joyda, nom shu sahifaga xos qoladi.
+     Qolganlari (davomat holati ranglari) shu taqvim vidjetiga xos bo'lgani
+     uchun mahalliyligicha qoladi. */
+  --primary-color: var(--color-accent);
+  --current-month-color: #3f88c9;
+  --present-color: var(--color-success);
+  --absent-color: var(--color-danger);
+  /* «Kechikdi» — maktab davomati (`pj-`) bilan bir xil to'q sariq (1.8; ilgari sariq #f1ff2c). */
+  --late-color: #fe9100;
+  --reason-absence-color: #3f88c9;
+  --weekdays-text-color: var(--color-primary);
+  --text-color: #000000;
+  --bg-color: #f8f9fa;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --border-color: #e2e8f0;
+}
+
+/* ===== CONTAINER ===== */
+.attendance-container {
+  width: 100%;
+  margin-left: 140px !important;
+  margin-top: 50px !important;
+}
+
+/* Pastdagi "Darsni boshlash / Bugun dars yo'q ..." tugmasi `position: fixed`.
+   Oxirgi o'quvchi qatorlari uning ortiga kirib qolmasligi uchun joy qoldiramiz.
+   (Faqat tugma ko'ringanda — ko'rib chiquvchi admin·menejerda bo'sh joy shart emas.) */
+.attendance-container.has-lesson-controls {
+  padding-bottom: 110px;
+}
+
+/* ===== HEADER =====
+   `.attendance-header`/`.attendance-controls` — xodim davomati (`pages/attendance`) ham shu klasslarni ishlatadi
+   (prod'da CSS bitta fayl, `cssCodeSplit: false`), shuning uchun qoldirilgan. O'quvchi davomati 1.8 dan `sa-` panelida. */
+.attendance-header {
+  background: var(--primary-color);
+  border-radius: 16px 16px 0 0;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  /* flex-direction: column; */
+  gap: 100px;
+}
+
+.attendance-controls {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: nowrap;
+}
+
+/* ===== LEGEND ===== */
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  font-family: noto-b, sans-serif;
+  color: white;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.dot-present {
+  background: var(--present-color);
+}
+.dot-absent {
+  background: var(--absent-color);
+}
+.dot-late {
+  background: var(--late-color);
+}
+.dot-reason {
+  background: var(--reason-absence-color);
+}
+/* ===== UMUMIY (boshqa sahifalar ham tayanadi) ===== */
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee;
+  flex-shrink: 0;
+  display: block;
+}
+
+.student-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.student-name {
+  font-family: noto-sb, sans-serif;
+  font-size: 15px;
+  color: var(--text-color);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-word;
+  line-height: 1.25;
+  display: block;
+}
+
+.student-phone {
+  font-family: noto-m, sans-serif;
+  font-size: 12px;
+  color: var(--weekdays-text-color);
+  display: block;
+}
+
+.student-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.card-header {
+  background: var(--primary-color);
+  padding: 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.card-header .student-name {
+  color: white;
+}
+.card-header .student-phone {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.card-date {
+  font-size: 11px;
+  font-family: noto-sb, sans-serif;
+  display: block;
+  text-align: center;
+}
+
+/* ===== DAVOMAT VA BAHO OYNASI (`FormModal` ichida, `sam-`) ===== */
+.sam-statuses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sam-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-family: noto-m, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: #1a202c;
+  text-align: left;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.sam-status .legend-dot {
+  width: 14px;
+  height: 14px;
+}
+
+.sam-status:hover:not(:disabled) {
+  background: #f6f8fb;
+  border-color: #cbd5e1;
+}
+
+.sam-status:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sam-status.is-active {
+  font-family: noto-b, sans-serif;
+}
+.sam-status--present.is-active {
+  border-color: var(--present-color);
+  background: rgba(27, 178, 0, 0.08);
+}
+.sam-status--absent.is-active {
+  border-color: var(--absent-color);
+  background: rgba(231, 10, 10, 0.07);
+}
+.sam-status--late.is-active {
+  border-color: var(--late-color);
+  background: rgba(254, 145, 0, 0.12);
+}
+.sam-status--reason.is-active {
+  border-color: var(--reason-absence-color);
+  background: rgba(63, 136, 201, 0.1);
+}
+
+/* Baho: 1–5 tugmalari + «Bahosiz» */
+.sam-grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sam-grade {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 4px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-primary);
+  font-family: noto-b, sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.sam-grade:hover:not(:disabled) {
+  border-color: #cbd5e1;
+  background: #f6f8fb;
+}
+
+.sam-grade:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sam-grade.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.sam-grade--none {
+  padding: 0 14px;
+  font-family: noto-m, sans-serif;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.sam-grade--none.is-active {
+  border-color: #94a3b8;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.sam-reason {
+  min-height: 72px;
+}
+
+/* ===== DARSNI BOSHLASH OYNASI: mavjud dars mavzusi ===== */
+.sa-start__topic {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(254, 145, 0, 0.08);
+  border: 1px solid rgba(254, 145, 0, 0.28);
+}
+
+.sa-start__topic-label {
+  font-family: noto-sb, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.sa-start__topic-value {
+  font-family: noto-b, sans-serif;
+  font-size: 14px;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ===== LESSON CONTROL ===== */
+.lesson-control-fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 12px 20px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 16px;
+  z-index: 90;
+}
+
+.lesson-btn {
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-family: noto-b, sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+  justify-content: space-between;
+}
+
+.btn-start {
+  background: var(--primary-color);
+  color: white;
+}
+.btn-end {
+  background: var(--absent-color);
+  color: white;
+}
+.btn-disabled {
+  background: #d5dae0;
+  color: #6b7280;
+  cursor: not-allowed;
+  justify-content: center;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Pastki suzuvchi `MobileTabBar` (≤900px, pastdan 12px + ~64px balandlik)
+   tufayli fikslangan dars-boshqaruv paneli uning USTIDA turishi kerak. */
+@media (max-width: 900px) {
+  .lesson-control-fixed {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 768px) {
+  .attendance-container {
+    margin-left: 0 !important;
+    padding: 0 0 24px 0;
+  }
+
+  /* dars-boshqaruv paneli bo'lsa: pastda suzuvchi tab bar (~88) + panel (~64) uchun joy */
+  .attendance-container.has-lesson-controls {
+    padding-bottom: 164px;
+  }
+
+  /* To'q sariq panel telefonda: 100px gap va 50px yon padding o'rniga ixcham,
+     ustma-ust joylashuv. */
+  .attendance-header {
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 0;
+    margin-bottom: 16px;
+  }
+
+  .attendance-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .legend-item {
+    font-size: 13px;
+  }
+
+  .lesson-control-fixed {
+    flex-direction: column;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .lesson-btn {
+    width: 100%;
+    min-width: unset;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   O'QUVCHI DAVOMATI — 1.8 ko'rinishi (`sa-`)
+   Yuqori qism maktab davomati (`styles/preschool.css`, `pj-`) bilan bir uslubda: to'q ko'k panel (oy, filtrlar —
+   filial / kurs / o'qituvchi / guruh, belgilar izohi) va guruh ma'lumoti satri. JADVALNING O'ZI — asl ko'rinishda
+   (FISH, kulrang doira kataklar, o'ngda ID / balans) va maktab davomati bilan umumiy: `styles/attendanceGrid.css`
+   (`ag-`). Klasslar prefiksli: prod'da CSS bitta fayl (`cssCodeSplit: false`).
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.sa-board {
+  width: 100%;
+}
+
+.sa-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 20px 40px;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 15px 15px 0 0;
+}
+
+.sa-top-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  min-width: 0;
+}
+
+/* Oy almashtirish — maktab davomatidagi (`pj-nav-btn`, `pj-month-label`) bilan bir xil. */
+.sa-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sa-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sa-period__label {
+  min-width: 130px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: #fff;
+  font: 17px noto-b, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sa-period__label:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Filtrlar (filial, kurs, o'qituvchi, guruh) — to'q panel ichida oq tanlagichlar (`pj-filter` kabi). */
+.sa-filter {
+  display: flex;
+}
+
+.sa-filter select {
+  height: 36px;
+  max-width: 200px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background: #fff;
+  color: #03213f;
+  font: 13px noto-m, sans-serif;
+  cursor: pointer;
+}
+
+.sa-filter select:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 1px;
+}
+
+.sa-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.sa-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font: 14px noto-sb, sans-serif;
+  white-space: nowrap;
+}
+
+.sa-legend__box {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+
+.sa-legend__box--present {
+  background: #1bb200;
+}
+
+.sa-legend__box--absent {
+  background: #ff0000;
+}
+
+.sa-legend__box--late {
+  background: #fe9100;
+}
+
+.sa-legend__box--reason {
+  background: #3f88c9;
+}
+
+/* ── Oq karta: guruh ma'lumoti + jadval ── */
+.sa-content {
+  background: #fff;
+  border: 1px solid #dde3ed;
+  border-top: none;
+  border-radius: 0 0 15px 15px;
+  overflow: hidden;
+}
+
+.sa-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #dde3ed;
+  color: #1a2340;
+  font: 13.5px noto-m, sans-serif;
+}
+
+.sa-info i {
+  margin-right: 2px;
+  color: #3f88c9;
+}
+
+.sa-info__group {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sa-info__group strong {
+  color: var(--color-primary);
+  font: 15px noto-b, sans-serif;
+}
+
+.sa-info__group span {
+  color: #475569;
+}
+
+.sa-lesson-chip {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef1f5;
+  color: #475569;
+  font: 12.5px noto-sb, sans-serif;
+}
+
+.sa-lesson-chip.is-live {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sa-lesson-chip.is-wait {
+  background: #fff4e0;
+  color: #a35f00;
+}
+
+.sa-lesson-chip.is-done {
+  background: #e3edf8;
+  color: #1d4f86;
+}
+
+.sa-empty {
+  padding: 36px 16px;
+  color: #8b97a7;
+  text-align: center;
+}
+
+@media (max-width: 1600px) {
+  .sa-top {
+    padding: 16px 32px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .sa-top {
+    padding: 14px 24px;
+  }
+}
+
+@media (max-width: 992px) {
+  .sa-top {
+    gap: 12px;
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* `nowrap` shart: ustun yo'nalishidagi `wrap` konteynerda qator kengligi kontentdan (12 ta oy tugmasi) olinadi va
+     panel ekrandan chiqib ketadi. */
+  .sa-top {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .sa-top-left {
+    width: 100%;
+    justify-content: center;
+    gap: 10px 12px;
+  }
+
+  .sa-period__label {
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .sa-nav-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Telefonda tanlagichlar butun qatorni egallaydi; 16px — iOS kattalashtirib yubormasin. */
+  .sa-filter {
+    flex: 1 1 100%;
+  }
+
+  .sa-filter select {
+    width: 100%;
+    max-width: none;
+    font-size: 16px;
+  }
+
+  .sa-legend {
+    gap: 6px 12px;
+  }
+
+  .sa-legend__item {
+    font-size: 12.5px;
+  }
+
+  .sa-legend__box {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sa-info {
+    gap: 6px 12px;
+    padding: 10px 14px;
+  }
+
+  .sa-lesson-chip {
+    margin-left: 0;
+  }
+}
+
+/* ── Jadval sarlavhasi (FISH + hafta kunlari) pastga aylantirganda tepada qotib turadi ──
+   `position: sticky` eng yaqin aylanadigan ota-elementga nisbatan ishlaydi. `.ag-wrap` gorizontal aylanadi
+   (`overflow-x: auto`), shuning uchun sahifa bo'yicha emas — jadvalning O'Z ichida vertikal aylanish beriladi:
+   balandligi ekranga moslanadi, sarlavha shu oyna tepasida turadi. Kompyuterda ham, telefonda ham (telefonda —
+   pastdagi menyu paneli o'rnini qoldirib, deyarli butun ekran balandligida; sahifani pastga aylantirsangiz jadval
+   ekranni egallaydi, ichida aylanganda hafta kunlari qatori tepada turadi). */
+.sa-content .ag-wrap {
+  max-height: calc(100vh - 260px);
+  min-height: 320px;
+  overflow: auto;
+}
+
+/* Dars boshqaruv paneli (pastdagi qotgan tugma) bo'lsa — jadval uning ortiga kirmasin. */
+.has-lesson-controls .sa-content .ag-wrap {
+  max-height: calc(100vh - 340px);
+}
+
+@media (max-width: 768px) {
+  .sa-content .ag-wrap {
+    max-height: calc(100dvh - 112px);
+    min-height: 260px;
+  }
+
+  .has-lesson-controls .sa-content .ag-wrap {
+    max-height: calc(100dvh - 250px);
+  }
+
+  /* Telefonda balans ustuni o'ngda qotmaydi (`attendanceGrid.css`) — sarlavhasi ham faqat tepada qotadi,
+     aks holda «O'quvchi balansi» kunlar ustiga chiqib qolardi. */
+  .sa-content .ag-table thead th.ag-balance {
+    right: auto;
+  }
+}
+
+.sa-content .ag-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fff;
+  /* Sticky katakda `border` aylanganda yo'qoladi — chiziq soya bilan chiziladi. */
+  box-shadow: inset 0 -1px 0 #dde3ed;
+}
+
+/* Bugungi kun ustuni sarlavhasi — o'z rangini saqlaydi (fon shaffof bo'lsa ostidagi qatorlar ko'rinmasin). */
+.sa-content .ag-table thead th.is-today {
+  background: #fff7ec;
+}
+
+/* Chap burchakdagi «FISH» — ham tepada, ham chapda qotadi: eng ustda turishi kerak. */
+.sa-content .ag-table thead th.ag-name {
+  left: 0;
+  z-index: 5;
+}
+
+/* ═════ «Guruhni tanlang» — kartalar sahifasi (menyudan «Davomat» ochilganda; kartani bosganda jadval ochiladi) ═════ */
+.group-selector-wrapper {
+  margin-bottom: 20px;
+}
+
+.group-selector-title {
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+  font: 20px noto-b, sans-serif;
+}
+
+.group-selector-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 320px));
+  gap: 12px;
+  margin: -8px 0 20px;
+}
+
+.group-selector-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #52657d;
+  font: 13px noto-m, sans-serif;
+}
+
+.group-selector-filter select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d7e1ed;
+  border-radius: 10px;
+  background: #fff;
+  color: #102b4e;
+  font: inherit;
+}
+
+.group-selector-filter select:focus-visible {
+  border-color: #3f88c9;
+  outline: 2px solid rgba(63, 136, 201, 0.25);
+}
+
+.group-selector-no-results {
+  padding: 24px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+  color: #64748b;
+  text-align: center;
+}
+
+.group-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
+
+/* Jadval ustidagi «‹ Guruhlar» — kartalar sahifasiga qaytish. */
+.sa-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-primary);
+  font: 13px noto-sb, sans-serif;
+  cursor: pointer;
+}
+
+.sa-back:hover {
+  border-color: var(--color-primary);
+  background: #f3f7fc;
+}
+
+.sa-info .sa-back i {
+  margin: 0;
+  color: inherit;
+  font-size: 11px;
+}
+
+/* O'quvchi ismi — «Ko'rish» oynasini ochadi (`students.show`) (1.9, audit 1.1) */
+.sa-student-link {
+  cursor: pointer;
+}
+
+.sa-student-link:hover,
+.sa-student-link:focus-visible {
+  color: #228be6;
+  text-decoration: underline;
+}

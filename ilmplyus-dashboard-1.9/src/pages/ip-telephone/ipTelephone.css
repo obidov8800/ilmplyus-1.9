@@ -1,0 +1,1366 @@
+﻿.ipt-page {
+  width: 100% !important;
+  margin-top: 24px !important;
+  margin-left: 0 !important;
+  padding-bottom: 40px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+}
+
+.ipt-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.ipt-title {
+  font-family: noto-b !important;
+  /* Admin bo'ylab bir xil sarlavha: 20px, #1a2332 (`styles/consistency.css`, 1-bo'lim). */
+  font-size: 20px !important;
+  color: #1a2332 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+
+.ipt-title-icon {
+  width: 40px !important;
+  height: 40px !important;
+  background: #ffefdb !important;
+  color: #fe9100 !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 17px !important;
+}
+
+.ipt-header-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.ipt-sip-status {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-family: noto-m !important;
+  font-size: 13px !important;
+  padding: 6px 14px !important;
+  border-radius: 20px !important;
+  border: 1px solid !important;
+}
+
+.ipt-sip-status.registered {
+  color: #16a34a !important;
+  background: #f0fdf4 !important;
+  border-color: #bbf7d0 !important;
+}
+
+.ipt-sip-status.unregistered {
+  color: #dc2626 !important;
+  background: #fff1f2 !important;
+  border-color: #fecaca !important;
+}
+
+.ipt-sip-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: currentColor !important;
+  flex-shrink: 0 !important;
+}
+
+.ipt-sip-status.registered .ipt-sip-dot {
+  animation: ipt-pulse 2s ease-in-out infinite !important;
+}
+
+.ipt-call-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 24px !important;
+  background: #003366 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 15px !important;
+  font-family: noto-b !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.ipt-call-btn:hover {
+  background: #fe9100 !important;
+}
+
+.ipt-call-btn:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* ══════════════════════════════════════════
+   MAIN CARD
+══════════════════════════════════════════ */
+.ipt-card {
+  background: #fff !important;
+  border-radius: 15px !important;
+  border: 1px solid #d9d9d9 !important;
+  overflow: visible !important;
+}
+
+.ipt-card > .ipt-toolbar {
+  border-radius: 15px 15px 0 0 !important;
+}
+
+.ipt-toolbar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 14px 20px !important;
+  border-bottom: 1px solid #e8edf3 !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  background: #fafbff !important;
+}
+
+.ipt-tabs {
+  display: flex !important;
+  gap: 4px !important;
+}
+
+.ipt-tab {
+  padding: 7px 16px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  font-family: noto-m !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+  border-radius: 15px !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+}
+
+.ipt-tab:hover {
+  background: #f1f5f9 !important;
+  color: #03213f !important;
+}
+
+.ipt-tab.active {
+  background: #003366 !important;
+  color: #fff !important;
+  font-family: noto-b !important;
+  border-color: #003366 !important;
+}
+
+.ipt-search-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.ipt-search-icon {
+  position: absolute !important;
+  left: 12px !important;
+  color: #aab4c0 !important;
+  font-size: 13px !important;
+}
+
+.ipt-search {
+  height: 40px !important;
+  padding: 0 14px 0 34px !important;
+  border: 1.5px solid #dde1e7 !important;
+  border-radius: 10px !important;
+  font-family: noto-m !important;
+  font-size: 14px !important;
+  width: 220px !important;
+  outline: none !important;
+  background: #fff !important;
+  color: #1a2332 !important;
+  transition: all 0.2s ease !important;
+}
+
+.ipt-search:focus {
+  border-color: #fe9100 !important;
+  box-shadow: 0 0 0 2px rgba(254, 145, 0, 0.1) !important;
+}
+
+/* ══════════════════════════════════════════
+   TABLE — dashboard uslubida
+══════════════════════════════════════════ */
+.ipt-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: auto !important;
+  font-size: 14px !important;
+}
+
+.ipt-table th,
+.ipt-table td {
+  padding: 11px 16px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  border: 1px solid #d9d9d9 !important;
+  width: auto !important;
+  min-width: unset !important;
+  max-width: unset !important;
+}
+
+/* Ustun kengliklari SINF orqali beriladi. Ilgari `nth-child` ishlatilardi —
+   ustunlar sozlamada yoqib-o'chirilgani uchun bu noto'g'ri edi: masalan
+   "Holati" yashirilsa, uning tor kengligi keyingi ustunga o'tib qolardi. */
+.ipt-table th.ipt-col--status,
+.ipt-table td.ipt-col--status {
+  width: 176px !important;
+  min-width: 176px !important;
+  max-width: 176px !important;
+  text-align: center !important;
+}
+
+.ipt-table th.ipt-col--client,
+.ipt-table td.ipt-col--client,
+.ipt-table td.ipt-phone-cell {
+  min-width: 150px !important;
+}
+
+.ipt-table th.ipt-col--duration,
+.ipt-table td.ipt-col--duration,
+.ipt-table td.ipt-duration-cell {
+  width: 104px !important;
+  min-width: 104px !important;
+  max-width: 104px !important;
+}
+
+.ipt-table th.ipt-col--datetime,
+.ipt-table td.ipt-col--datetime,
+.ipt-table td.ipt-date-cell {
+  width: 172px !important;
+  min-width: 172px !important;
+}
+
+.ipt-table th.ipt-col--actions,
+.ipt-table td.ipt-col--actions {
+  width: 210px !important;
+  min-width: 210px !important;
+  max-width: 210px !important;
+}
+
+/* Jadval keng bo'lsa sahifa emas, jadvalning O'ZI suriladi. */
+.ipt-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ipt-table td:last-child,
+.ipt-table td.ipt-col--actions {
+  padding: 8px 16px !important;
+}
+
+.ipt-table td:last-child > *,
+.ipt-table td.ipt-col--actions > * {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+
+.ipt-table thead tr {
+  background: #e6e6e6 !important;
+}
+
+.ipt-table thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+}
+
+.ipt-table th {
+  font-family: noto-m !important;
+  font-size: 14px !important;
+  color: #003366 !important;
+}
+
+.ipt-table td {
+  font-family: noto-m !important;
+  font-size: 14px !important;
+  color: #1e293b !important;
+  vertical-align: middle !important;
+}
+
+.ipt-table tbody tr:hover td {
+  background: #00336617 !important;
+  cursor: pointer !important;
+}
+
+.ipt-table tbody tr.ipt-row-active td {
+  background: #e6f0fa !important;
+}
+
+.ipt-loading-cell,
+.ipt-empty-cell {
+  text-align: center !important;
+  padding: 48px !important;
+  color: #94a3b8 !important;
+  font-family: noto-m !important;
+  font-size: 15px !important;
+  border: 1px solid #d9d9d9 !important;
+}
+
+/* ── Qo'ng'iroq holati (belgi) ──
+   Ilgari holat faqat ikonka bilan ko'rsatilardi va PBX yuboradigan `BUSY`
+   hech qaysi shoxga tushmay, RANGSIZ (qora) telefon belgisi bo'lib chiqardi.
+   Endi har bir holat rangli "tabletka": ikonka + matn. Matn har qatorda
+   turadi, shuning uchun ma'no faqat rangga bog'liq emas.                    */
+.ipt-outcome {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  max-width: 100% !important;
+  padding: 5px 10px 5px 7px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  font-family: noto-m, sans-serif !important;
+  font-size: 12.5px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+.ipt-outcome__icon,
+.ipt-outcome-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.ipt-outcome__icon svg,
+.ipt-outcome-icon svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.ipt-outcome__label {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.ipt-outcome--green,
+.ipt-outcome-icon.ipt-outcome--green {
+  background: #edfbf0 !important;
+  border-color: #bbf7d0 !important;
+  color: #15803d !important;
+}
+
+.ipt-outcome--blue,
+.ipt-outcome-icon.ipt-outcome--blue {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+}
+
+.ipt-outcome--red,
+.ipt-outcome-icon.ipt-outcome--red {
+  background: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #be123c !important;
+}
+
+.ipt-outcome--amber,
+.ipt-outcome-icon.ipt-outcome--amber {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+  color: #b45309 !important;
+}
+
+.ipt-outcome--violet,
+.ipt-outcome-icon.ipt-outcome--violet {
+  background: #f5f3ff !important;
+  border-color: #ddd6fe !important;
+  color: #6d28d9 !important;
+}
+
+.ipt-outcome--slate,
+.ipt-outcome-icon.ipt-outcome--slate {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+/* Yakka ikonka (legendada) — doira ichida. */
+.ipt-outcome-icon {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 3px !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+}
+
+/* Hozirgina tugagan, PBX yozuvi hali kelmagan qator. */
+.ipt-outcome--pending {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12) !important;
+}
+
+/* ── Belgilar izohi (legenda) ──
+   "Rad etilgan" filtridan keyingi undov (ℹ) tugmasini bosganda ochiladigan
+   popover. Ilgari jadval TEPASIDA doim ochiq turardi — endi faqat kerak
+   bo'lganda, joy egallamasdan.                                              */
+.ipt-legend-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ipt-legend-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 2px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ipt-legend-trigger:hover {
+  background: #f1f5f9;
+  color: #3b82f6;
+}
+
+.ipt-legend-trigger--active {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+.ipt-legend {
+  position: absolute;
+  top: calc(100% + 8px);
+  /* Tugma odatda filtr qatorining O'NG chetiga yaqin turadi (Rad
+     etilgandan keyin) — `left: 0` popoverni ekran chetidan tashqariga
+     chiqarib yuborardi. O'ng chetdan tekislash chapga ochiladi, bu esa
+     odatda ekran ichida qoladi. */
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 22px;
+  width: max-content;
+  max-width: min(560px, 90vw);
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #e6edf5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+.ipt-legend__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: noto-sb, noto-m, sans-serif;
+  font-size: 13px;
+  color: #003366;
+  white-space: nowrap;
+}
+
+.ipt-legend__title i {
+  color: #3b82f6;
+}
+
+.ipt-legend__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  flex: 1 1 auto;
+}
+
+.ipt-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ipt-legend__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.ipt-legend__text b {
+  font-family: noto-m, sans-serif;
+  font-size: 12.5px;
+  color: #1e293b;
+}
+
+.ipt-legend__text span {
+  font-family: noto-r, sans-serif;
+  font-size: 11.5px;
+  color: #7c8ba1;
+}
+
+/* Hozirgina tugagan qator — yangi kelgani ko'rinib tursin. */
+.ipt-table tbody tr.ipt-row-pending td {
+  background: #f8fbff !important;
+}
+
+.ipt-pending-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: noto-m, sans-serif;
+  font-size: 10.5px;
+  vertical-align: middle;
+}
+
+.ipt-duration-cell {
+  font-family: noto-m, sans-serif !important;
+  color: #475569 !important;
+  white-space: nowrap !important;
+}
+
+/* ── Operator yozuvlaridagi takrorlanish ogohlantirishi ──
+   Bir xil ism/PINFL bilan bir nechta operator yozuvi yoki bir xil ichki
+   raqam ikki yozuvda bo'lsa, SIP ro'yxatdan o'tadi ("ulangan" ko'rinadi),
+   lekin qo'ng'iroq uzilib qoladi. Sababi ma'lumotlar bazasida — shu sabab
+   bu yerda faqat ko'rsatiladi.                                              */
+.ipt-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ipt-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+  font-family: noto-m, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ipt-warning i {
+  margin-top: 2px;
+  color: #f59e0b;
+}
+
+.ipt-phone-cell {
+  font-family: noto-sb !important;
+  color: #003366 !important;
+  font-size: 14px !important;
+}
+
+.ipt-operator-cell {
+  font-family: noto-m !important;
+  color: #374151 !important;
+}
+
+.ipt-date-cell {
+  font-family: noto-m !important;
+  color: #64748b !important;
+  font-size: 13px !important;
+}
+
+.ipt-actions-cell {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.ipt-no-record {
+  display: inline-block !important;
+  width: 60px !important;
+}
+
+.ipt-row-call-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 15px !important;
+  background: #edfbf0 !important;
+  color: #16a34a !important;
+  border: 1px solid #bbf7d0 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.ipt-row-call-btn:hover {
+  background: #16a34a !important;
+  color: #fff !important;
+  border-color: #16a34a !important;
+}
+
+.ipt-row-call-btn.calling {
+  background: #16a34a !important;
+  color: #fff !important;
+  border-color: #16a34a !important;
+  animation: ipt-pulse-btn 1.2s ease-in-out infinite !important;
+}
+
+.ipt-row-call-btn:disabled:not(.calling) {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+@keyframes ipt-pulse-btn {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+  }
+}
+
+/* ══════════════════════════════════════════
+   AUDIO PLAYER
+══════════════════════════════════════════ */
+.ipt-audio-player {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.ipt-play-btn {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #003366 !important;
+  color: #fff !important;
+  border: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 10px !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.ipt-play-btn:hover:not(:disabled) {
+  background: #fe9100 !important;
+}
+
+.ipt-play-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: default !important;
+}
+
+.ipt-progress {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 90px !important;
+  height: 4px !important;
+  border-radius: 15px !important;
+  background: #e2e8f0 !important;
+  outline: none !important;
+  cursor: pointer !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.ipt-progress::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: #003366 !important;
+  cursor: pointer !important;
+}
+
+.ipt-progress::-webkit-slider-thumb:hover {
+  background: #fe9100 !important;
+}
+
+.ipt-duration {
+  font-family: noto-m !important;
+  font-size: 11px !important;
+  color: #64748b !important;
+  white-space: nowrap !important;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+/* `.ipt-footer` / `.ipt-total-info` olib tashlandi — sahifa endi umumiy
+   `PaginationBar` komponentidan foydalanadi. */
+
+/* ══════════════════════════════════════════
+   CALL MODAL
+══════════════════════════════════════════ */
+.ipt-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(3, 21, 40, 0.65) !important;
+  backdrop-filter: blur(6px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+
+.ipt-call-modal,
+.ipt-dialpad-modal {
+  pointer-events: all !important;
+}
+
+.ipt-modal-wrapper {
+  display: flex !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background: #003366 !important;
+}
+
+.ipt-unified-modal {
+  width: 380px !important;
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+  min-height: 480px !important;
+}
+
+.ipt-tg-header {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  display: flex !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+.ipt-tg-btn {
+  background: none !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  padding: 4px !important;
+  transition: color 0.2s !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ipt-tg-btn:hover {
+  color: #fff !important;
+}
+
+.ipt-avatar-circle {
+  width: 110px !important;
+  height: 110px !important;
+  border-radius: 50% !important;
+  background: rgba(200, 215, 230, 0.85) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 0 0 8px rgba(200, 215, 230, 0.25) !important;
+}
+
+.ipt-avatar-circle i {
+  font-size: 50px !important;
+  color: #003366 !important;
+}
+
+.ipt-call-number {
+  color: #fff !important;
+  font-size: 22px !important;
+  font-family: noto-b !important;
+  margin-bottom: 8px !important;
+  letter-spacing: 0.5px !important;
+}
+
+.ipt-call-timer {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 24px !important;
+}
+
+.ipt-timer-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #fe9100 !important;
+  display: inline-block !important;
+  box-shadow: 0 0 8px #fe9100 !important;
+}
+
+.ipt-timer-text {
+  color: #fff !important;
+  font-family: noto-b !important;
+  font-size: 18px !important;
+}
+
+.ipt-dial-input-area {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.ipt-dial-display {
+  color: #fff !important;
+  font-size: 30px !important;
+  font-family: noto-b !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.ipt-backspace-btn {
+  background: none !important;
+  border: none !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  font-size: 22px !important;
+  transition: all 0.2s !important;
+  padding: 8px !important;
+  border-radius: 15px !important;
+}
+
+.ipt-backspace-btn:active,
+.ipt-backspace-btn.active {
+  background: rgba(255, 255, 255, 0.15) !important;
+  transform: scale(0.9) !important;
+}
+
+.ipt-dial-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 10px 28px !important;
+  width: 240px !important;
+  margin: 12px 0 !important;
+}
+
+.ipt-dial-key {
+  background: none !important;
+  border: none !important;
+  color: #fff !important;
+  font-size: 28px !important;
+  font-family: noto-m !important;
+  cursor: pointer !important;
+  padding: 10px 0 !important;
+  transition: all 0.1s !important;
+  border-radius: 15px !important;
+}
+
+.ipt-dial-key:active,
+.ipt-dial-key.active {
+  transform: scale(0.9) !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.ipt-action-row {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding-top: 20px !important;
+}
+
+.ipt-round-btn {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 17px !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s !important;
+}
+
+.ipt-round-btn:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.1) !important;
+}
+
+.ipt-btn-hold {
+  background: #fe9100 !important;
+}
+.ipt-btn-mute {
+  background: #6d7a9f !important;
+}
+.ipt-btn-share {
+  background: #7c4dff !important;
+}
+.ipt-btn-hangup {
+  background: #e70a0a !important;
+}
+.ipt-btn-answer {
+  background: #1bb200 !important;
+}
+.ipt-btn-dialpad {
+  background: #1565c0 !important;
+}
+
+.ipt-round-btn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.ipt-minimized-bar {
+  position: fixed !important;
+  top: 65px !important;
+  left: 260px !important;
+  right: 0 !important;
+  height: 50px !important;
+  background: #003366 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 40px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  z-index: 9999 !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  animation: ipt-slideDown 0.3s ease-out !important;
+}
+
+@keyframes ipt-slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ipt-min-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+.ipt-min-number {
+  font-family: noto-b !important;
+  font-size: 15px !important;
+  color: #fff !important;
+}
+
+.ipt-min-timer {
+  font-family: noto-m !important;
+  font-size: 13px !important;
+  color: #fe9100 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.ipt-right-drawer {
+  width: 300px !important;
+  background: #f4f6fa !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.05) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* "Kontaktlar" toolbar-tugmasining paneli — `.ipt-filter-menu`ning
+   kichik `min-width`ini kattaroq qildirish uchun kombinatsiyalangan
+   selektor (shu faylning boshqa `!important` qoidalari bilan yutish uchun). */
+.ipt-filter-menu.ipt-contacts-menu {
+  min-width: 420px !important;
+  max-width: 92vw !important;
+  padding: 0 !important;
+  right: 0 !important;
+}
+
+.ipt-contacts-panel-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 16px 18px 4px !important;
+}
+
+.ipt-contacts-panel-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-family: noto-b !important;
+  font-size: 15px !important;
+  color: #1a1a1a !important;
+}
+
+.ipt-contacts-panel-close {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.15s !important;
+}
+
+.ipt-contacts-panel-close:hover {
+  background: #e2e8f0 !important;
+  color: #1a1a1a !important;
+}
+
+.ipt-mode-tabs {
+  display: flex !important;
+  gap: 8px !important;
+  padding: 16px !important;
+}
+
+.ipt-mode-btn {
+  flex: 1 !important;
+  padding: 10px !important;
+  border-radius: 15px !important;
+  font-size: 12px !important;
+  font-family: noto-m !important;
+  cursor: pointer !important;
+  border: 1.5px solid #003366 !important;
+  transition: all 0.2s !important;
+}
+
+.ipt-mode-btn.active {
+  background: #003366 !important;
+  color: #fff !important;
+}
+
+.ipt-mode-btn:not(.active) {
+  background: #fff !important;
+  color: #003366 !important;
+}
+
+.ipt-operator-list {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 8px !important;
+}
+
+.ipt-operator-item {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  margin-bottom: 6px !important;
+  background: #fff !important;
+  border: 1px solid #e8edf3 !important;
+  transition: all 0.2s !important;
+}
+
+.ipt-operator-item:hover {
+  border-color: #003366 !important;
+}
+
+.ipt-op-login {
+  font-family: noto-m !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+}
+
+.ipt-op-name {
+  font-family: noto-sb !important;
+  font-size: 14px !important;
+  color: #1e293b !important;
+  margin-top: 2px !important;
+}
+
+.ipt-dot-pulse {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: #ef4444 !important;
+  display: inline-block !important;
+  animation: ipt-pulse 1.2s ease-in-out infinite !important;
+}
+
+@keyframes ipt-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes ipt-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .ipt-tabs {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ══════════════════════════════════════════
+   FILTER TOOLBAR — right group
+══════════════════════════════════════════ */
+.ipt-toolbar-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+
+/* ── Date range ── */
+.ipt-date-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.ipt-date-input {
+  height: 40px !important;
+  padding: 0 10px !important;
+  border: 1.5px solid #dde1e7 !important;
+  border-radius: 10px !important;
+  font-family: noto-m !important;
+  font-size: 14px !important;
+  outline: none !important;
+  color: #1a2332 !important;
+  background: #fff !important;
+  cursor: pointer !important;
+  transition: border-color 0.2s !important;
+  width: 140px !important;
+}
+
+.ipt-date-input:focus {
+  border-color: #fe9100 !important;
+  box-shadow: 0 0 0 2px rgba(254, 145, 0, 0.1) !important;
+}
+
+.ipt-date-sep {
+  color: #64748b !important;
+  font-size: 14px !important;
+  font-family: noto-m !important;
+  flex-shrink: 0 !important;
+}
+
+/* ── Filter button & dropdown ── */
+.ipt-filter-wrap {
+  position: relative !important;
+}
+
+.ipt-filter-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 18px !important;
+  border: 1px solid #003366 !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  color: #003366 !important;
+  font-family: noto-m !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+  position: relative !important;
+  white-space: nowrap !important;
+}
+
+.ipt-filter-btn:hover,
+.ipt-filter-btn.active {
+  background: #003366 !important;
+  color: #fff !important;
+}
+
+.ipt-filter-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #fe9100 !important;
+  position: absolute !important;
+  top: 5px !important;
+  right: 5px !important;
+}
+
+.ipt-filter-menu {
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  right: 0 !important;
+  background: #fff !important;
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  min-width: 240px !important;
+  z-index: 200 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.ipt-filter-field {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.ipt-filter-field label {
+  font-family: noto-m !important;
+  font-size: 11px !important;
+  color: #64748b !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+
+.ipt-filter-field select {
+  padding: 8px 12px !important;
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 15px !important;
+  font-family: noto-m !important;
+  font-size: 13px !important;
+  color: #03213f !important;
+  outline: none !important;
+  background: #fff !important;
+  cursor: pointer !important;
+}
+
+.ipt-filter-field select:focus {
+  border-color: #003366 !important;
+}
+
+.ipt-filter-clear {
+  width: 100% !important;
+  padding: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 15px !important;
+  background: #f8fafc !important;
+  color: #64748b !important;
+  font-family: noto-m !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+  margin-top: 4px !important;
+}
+
+.ipt-filter-clear:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+  background: #fff1f2 !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .ipt-toolbar-right {
+    flex-wrap: wrap !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ipt-page {
+    padding: 12px !important;
+    margin-top: 16px !important;
+  }
+  .ipt-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .ipt-btn-add {
+    width: 100% !important;
+    height: 42px !important;
+    justify-content: center !important;
+  }
+  .ipt-toolbar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .ipt-toolbar-right {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+  .ipt-search,
+  .ipt-date-input {
+    width: 100% !important;
+  }
+}
+
+/* Faqat oxirgi qo'ng'iroqlar yuklangan — «Barcha tarixni yuklash» qatori (1.9, audit 2.1) */
+.ipt-history-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 20px 16px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.ipt-history-more__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #003366;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ipt-history-more__btn:hover:not(:disabled) {
+  background: #f0f5ff;
+}
+
+.ipt-history-more__btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}

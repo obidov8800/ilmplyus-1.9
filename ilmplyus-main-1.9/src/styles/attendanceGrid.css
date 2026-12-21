@@ -1,0 +1,422 @@
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   DAVOMAT JADVALI (`ag-`) — o'quvchi (kurs) davomati va maktab davomati uchun BITTA ko'rinish.
+   Asl o'quvchi davomati jadvali kabi: FISH (bosh harfli avatar, ism, telefon/kod), alohida «Holati» ustuni, kulrang
+   doira kataklar (belgilangani — rangli, ichida baho), o'ngda ID / to'lov sanasi / balans. Bloklar orasida
+   ajratuvchi chiziq: FISH │ Holati │ kunlar │ balans. Panel (to'q ko'k) va filtrlar
+   har sahifaning o'zida. Komponentlar: `components/AttendanceGrid`.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* Jadval keng bo'lsa sichqoncha bilan ushlab suriladi (`useDragScroll`). */
+.ag-wrap {
+  overflow-x: auto;
+}
+
+.ag-wrap.is-scrollable {
+  cursor: grab;
+}
+
+.ag-wrap.is-drag-scrolling {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.ag-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ag-table th {
+  padding: 8px 4px;
+  background: #fff;
+  border-bottom: 2px solid #e2e8f0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ag-table td {
+  padding: 8px 4px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ag-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ag-table tbody tr:hover td {
+  background: #fafafa;
+}
+
+/* ── FISH ustuni (chapda qotadi) ── */
+.ag-table .ag-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 280px;
+  padding: 10px 16px;
+  text-align: left;
+}
+
+.ag-table th.ag-name {
+  z-index: 3;
+  color: #000;
+  font: 14px noto-b, sans-serif;
+}
+
+.ag-name--left .ag-student {
+  opacity: 0.55;
+}
+
+.ag-student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ag-avatar {
+  display: inline-flex;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e4e4e4;
+  color: #333;
+  font: 15px noto-m, sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.ag-student__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* To'liq FISH — kesilmaydi, uzun bo'lsa keyingi qatorga o'tadi. */
+.ag-student__name {
+  color: #000;
+  font: 15px/1.25 noto-sb, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.ag-student__sub {
+  color: var(--color-primary);
+  font: 12px noto-m, sans-serif;
+}
+
+/* ── Holat ustuni (FISH va davomat orasida) ──
+   Ilgari belgi ism yonida edi; endi alohida ustun — ikkala sahifada (o'quvchi davomati, maktabga tayyorlov). */
+.ag-table .ag-status {
+  min-width: 112px;
+  padding: 8px 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ag-table th.ag-status {
+  color: #000;
+  font: 13px noto-b, sans-serif;
+}
+
+/* Ajratuvchi chiziqlar: FISH │ Holati │ kunlar │ balans (sarlavha ostidagi chiziq bilan bir xil rang va qalinlik).
+   `border-collapse: separate` — chiziq qotib turgan FISH / balans ustunlari bilan birga yuradi. */
+.ag-table .ag-name,
+.ag-table .ag-status {
+  border-right: 2px solid #e2e8f0;
+}
+
+.ag-table .ag-balance {
+  border-left: 2px solid #e2e8f0;
+}
+
+.ag-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 5px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.ag-badge--aktiv {
+  border-color: #1bb200;
+  background: #f0fff0;
+  color: #1bb200;
+}
+
+.ag-badge--noaktiv,
+.ag-badge--dropped,
+.ag-badge--left {
+  border-color: #ff0000;
+  background: #fffafa;
+  color: #ff0000;
+}
+
+.ag-badge--frozen {
+  border-color: #3f88c9;
+  background: #f0f7ff;
+  color: #3f88c9;
+}
+
+.ag-badge--graduated {
+  border-color: #8b5cf6;
+  background: #f7f5ff;
+  color: #8b5cf6;
+}
+
+/* ── Kun ustunlari ── */
+.ag-day {
+  min-width: 44px;
+  text-align: center;
+}
+
+.ag-day__wd {
+  display: block;
+  color: var(--color-primary);
+  font: 11px noto-b, sans-serif;
+  text-transform: uppercase;
+}
+
+.ag-day__num {
+  display: block;
+  color: #000;
+  font: 13px noto-sb, sans-serif;
+}
+
+.ag-day.is-weekend .ag-day__wd,
+.ag-day.is-weekend .ag-day__num {
+  color: #a0aec0;
+}
+
+/* Bugungi kun — ustun ajratib ko'rsatiladi. */
+.ag-table th.is-today,
+.ag-table td.is-today {
+  background: rgba(254, 145, 0, 0.1);
+}
+
+.ag-table th.is-today {
+  box-shadow: inset 0 3px 0 #fe9100;
+}
+
+.ag-table tbody tr:hover td.is-today {
+  background: rgba(254, 145, 0, 0.16);
+}
+
+.ag-day.is-today .ag-day__wd,
+.ag-day.is-today .ag-day__num {
+  color: #fe9100;
+}
+
+/* ── Davomat doirasi ── */
+.ag-dot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #d0d0d0;
+  color: #fff;
+  font: 13px noto-b, sans-serif;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.ag-dot:hover:not(:disabled):not(.is-locked) {
+  transform: scale(1.12);
+}
+
+.ag-dot:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ag-dot--present {
+  background: #1bb200;
+}
+
+.ag-dot--absent {
+  background: #ff0000;
+}
+
+.ag-dot--late {
+  background: #fe9100;
+}
+
+.ag-dot--reason {
+  background: #3f88c9;
+}
+
+/* Belgilab bo'lmaydigan katak (ruxsat yo'q / dars boshlanmagan) — ko'rinishi o'sha, faqat kursor. */
+.ag-dot.is-locked {
+  cursor: not-allowed;
+}
+
+/* Umuman bosilmaydigan katak (kelajak sana, o'quvchi guruhda bo'lmagan kun). */
+.ag-dot:disabled {
+  cursor: default;
+}
+
+.ag-dot--empty:disabled {
+  opacity: 0.5;
+}
+
+/* Muzlatilgan kun (o'quvchi shu sanada muzlatilgan): belgilash doirasi o'rniga och ko'k fon va qor belgisi —
+   davomat belgilanmaydi. Bugungi kun ustunida ham muzlatish rangi ustun turadi. */
+.ag-table td.is-frozen,
+.ag-table tbody tr:hover td.is-frozen {
+  background: #eef5ff;
+}
+
+.ag-frozen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #93b8ec;
+  font-size: 13px;
+  cursor: not-allowed;
+}
+
+/* O'quvchi guruhda bo'lmagan kun (hali qo'shilmagan yoki chiqib ketgan): doira emas, «–». */
+.ag-outside {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #a3aab5;
+  cursor: not-allowed;
+}
+
+/* Holat belgisi yonidagi muzlatish sanasi («Muzlatilgan · 10.12»). */
+.ag-badge__date {
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── O'ng ustun: ID / to'lov sanasi / balans ── */
+.ag-table .ag-balance {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  min-width: 140px;
+  padding: 10px 16px;
+  text-align: right;
+}
+
+.ag-table th.ag-balance {
+  z-index: 3;
+  color: #000;
+  font: 13px noto-b, sans-serif;
+}
+
+.ag-bal__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.ag-bal__id {
+  color: #1bb200;
+  font: 13px noto-sb, sans-serif;
+}
+
+.ag-bal__muted {
+  color: #666;
+  font-size: 12px;
+}
+
+.ag-bal__sum {
+  font: 13px noto-b, sans-serif;
+}
+
+.ag-bal__sum--ok {
+  color: #1bb200;
+}
+
+.ag-bal__sum--warn {
+  color: #e07f00;
+}
+
+.ag-bal__sum--debt {
+  color: #ff0000;
+}
+
+@media (max-width: 1200px) {
+  .ag-table .ag-name {
+    min-width: 240px;
+  }
+}
+
+/* ── Telefon (≤768px): ikkala sahifada ham BITTA jadval (kartalar yo'q) — FISH chapda qotadi, kunlar suriladi,
+   ochilganda bugungi kun o'rtada. Joy tejash uchun avatar yashiriladi, FISH ustuni tor, kataklar ixchamroq. ── */
+@media (max-width: 768px) {
+  .ag-table .ag-name {
+    min-width: 150px;
+    max-width: 170px;
+    padding: 8px 10px;
+  }
+
+  .ag-table th.ag-name {
+    font-size: 13px;
+  }
+
+  .ag-table .ag-avatar {
+    display: none;
+  }
+
+  .ag-table .ag-student {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+
+  /* Holat ustuni ixcham; u FISH kabi qotmaydi — kunlar bilan birga suriladi. */
+  .ag-table .ag-status {
+    min-width: 84px;
+    padding: 6px 6px;
+  }
+
+  .ag-student__name {
+    font-size: 13px;
+  }
+
+  .ag-student__sub {
+    font-size: 11px;
+  }
+
+  .ag-day {
+    min-width: 38px;
+  }
+
+  .ag-table th,
+  .ag-table td {
+    padding: 6px 3px;
+  }
+
+  .ag-dot,
+  .ag-frozen {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  /* Telefonda o'ng ustun qotib turmaydi — kunlar uchun joy qolsin (jadval bilan birga suriladi). */
+  .ag-table .ag-balance {
+    position: static;
+    min-width: 110px;
+    padding: 8px 10px;
+  }
+}

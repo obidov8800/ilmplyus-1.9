@@ -1,0 +1,16 @@
+/* Rol «Ko'rish» oynasidagi ruxsatlar ro'yxati — bo'lim bo'yicha (1.9, audit 1.3). */
+.role-view-perms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.role-view-perms__module {
+  font-weight: 700;
+}

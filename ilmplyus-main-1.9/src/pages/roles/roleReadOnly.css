@@ -1,0 +1,29 @@
+/*
+ * Rollar sahifasi — faqat ko'rish rejimi (`roles.edit` yo'q foydalanuvchi). Matritsa o'zgarishlarni qabul qilmaydi
+ * (RoleManagement), bu yerda esa katakchalar, qamrov tugmalari va shablonlar bosiladigandek ko'rinmasin.
+ * Bo'lim tablari ishlayveradi (1.9, audit 1.2).
+ */
+.role-matrix-readonly .pmx .pmx-toolbar {
+  display: none;
+}
+
+.role-matrix-readonly .pmx label.permission-checkbox-label,
+.role-matrix-readonly .pmx label.permission-card-title,
+.role-matrix-readonly .pmx label.permission-checkbox-label input[type='checkbox'],
+.role-matrix-readonly .pmx label.permission-card-title input[type='checkbox'] {
+  cursor: default;
+}
+
+.role-matrix-readonly .pmx input[type='checkbox'],
+.role-matrix-readonly .pmx .pmx-scope button {
+  pointer-events: none;
+}
+
+/* `roles.show` yo'q — rol ro'yxati ko'rinadi, lekin bosilmaydi. */
+.roles-list__item.roles-list__item--static {
+  cursor: default;
+}
+
+.roles-list__item.roles-list__item--static:hover {
+  background: transparent;
+}

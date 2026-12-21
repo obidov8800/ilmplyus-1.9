@@ -1,0 +1,54 @@
+/* Qidiruvli bitta tanlov (SearchPicker). Prefiks `spk-`; ochiladigan ro'yxat — MultiPicker'ning `mpk-*` uslublari. */
+.spk-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #64748b;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.spk-box > i {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.spk-box:focus-visible,
+.spk-box--open {
+  border-color: var(--color-primary, #003366);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.15);
+}
+
+.spk-box--highlight {
+  border-color: #f0c36a;
+  background: #fffaf0;
+  color: #8a5a00;
+}
+
+.spk-box:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.spk-placeholder {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spk-item--active {
+  background: #e8f0fb;
+}

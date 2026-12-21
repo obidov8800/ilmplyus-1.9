@@ -1,0 +1,270 @@
+/* O'quvchining guruhlardagi holati oynasi — `sgs-` prefiksi (ikkala ilovada bir xil fayl). */
+
+.sgs-subtitle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.sgs-subtitle__overall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85em;
+}
+
+.sgs-section + .sgs-section {
+  margin-top: 18px;
+}
+
+.sgs-heading {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #003366;
+}
+
+.sgs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sgs-muted {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.sgs-footnote {
+  margin: 8px 0 0;
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+/* ── Holat belgisi ── */
+.sgs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.sgs-badge__date {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.sgs-badge--active {
+  background: #e8f7ee;
+  color: #157a3f;
+  border-color: #bfe6cd;
+}
+
+.sgs-badge--frozen {
+  background: #e7f2fd;
+  color: #1d5fa8;
+  border-color: #bcd8f5;
+}
+
+.sgs-badge--dropped {
+  background: #fdecec;
+  color: #b42318;
+  border-color: #f6c6c3;
+}
+
+.sgs-badge--graduated {
+  background: #f1ecfd;
+  color: #5b3cc4;
+  border-color: #d8cdf8;
+}
+
+.sgs-badge--left {
+  background: #f2f4f7;
+  color: #475467;
+  border-color: #dde1e7;
+}
+
+/* ── Guruh qatori ── */
+.sgs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.sgs-row__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.sgs-row__name {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.sgs-row__meta,
+.sgs-row__reason {
+  flex-basis: 100%;
+  color: #6b7280;
+  font-size: 0.82rem;
+}
+
+.sgs-row__meta:empty {
+  display: none;
+}
+
+.sgs-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sgs-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #d0d5dd;
+  background: #fff;
+  color: #344054;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sgs-act:hover {
+  background: #f9fafb;
+}
+
+.sgs-act--freeze,
+.sgs-act--unfreeze {
+  color: #1d5fa8;
+  border-color: #bcd8f5;
+}
+
+.sgs-act--drop {
+  color: #b42318;
+  border-color: #f6c6c3;
+}
+
+.sgs-act--graduate {
+  color: #5b3cc4;
+  border-color: #d8cdf8;
+}
+
+.sgs-act--restore {
+  color: #157a3f;
+  border-color: #bfe6cd;
+}
+
+/* ── Tarix ── */
+.sgs-log {
+  padding: 8px 12px;
+  border-left: 3px solid #003366;
+  background: #f8fafc;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+}
+
+.sgs-log__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.sgs-log__date {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.sgs-log__group {
+  color: #475467;
+}
+
+.sgs-log__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.sgs-log__change .fa-arrow-right {
+  font-size: 0.75em;
+  color: #98a2b3;
+}
+
+.sgs-log__reason {
+  margin-top: 2px;
+  color: #475467;
+}
+
+.sgs-log__meta {
+  margin-top: 2px;
+  color: #98a2b3;
+  font-size: 0.8rem;
+}
+
+/* ── Amal formasi ── */
+.sgs-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.sgs-action-group__name {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.sgs-note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eef4fb;
+  color: #1d3f66;
+  font-size: 0.88rem;
+}
+
+.sgs-note--danger {
+  background: #fdecec;
+  color: #8a1c14;
+}
+
+.sgs-general-error {
+  margin: 0 0 10px;
+}
+
+.fm-btn.sgs-submit--danger {
+  background: #e70a0a;
+  border-color: #e70a0a;
+}
+
+.fm-btn.sgs-submit--danger:hover:not(:disabled) {
+  background: #c20808;
+  border-color: #c20808;
+}

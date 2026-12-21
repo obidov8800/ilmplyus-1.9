@@ -1,0 +1,30 @@
+/* «Qurilmalarni tekshirish» — Face ID va Xodimlar sahifalarida qurilmalar holatini qo'lda qayta tekshiradi
+   (1.9, audit 2.1). Toolbar balandligi va radiusi `.users-filters` bilan bir xil. */
+.fid-check-devices-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid #003366;
+  background-color: #fff;
+  color: #003366;
+  font-family: noto-m, sans-serif;
+  font-size: 14px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.fid-check-devices-btn:hover:not(:disabled) {
+  background-color: #003366;
+  color: #fff;
+}
+
+.fid-check-devices-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

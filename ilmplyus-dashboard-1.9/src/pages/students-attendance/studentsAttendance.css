@@ -1,0 +1,1133 @@
+:root {
+  --primary-color: #fe9100;
+  --current-month-color: #3f88c9;
+  --present-color: #1bb200;
+  --absent-color: #e70a0a;
+  --late-color: #f1ff2c;
+  --reason-absence-color: #3f88c9;
+  --weekdays-text-color: #003366;
+  --text-color: #000000;
+  --bg-color: #f8f9fa;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --border-color: #e2e8f0;
+}
+
+/* ===== CONTAINER ===== */
+.attendance-container {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-top: 24px !important;
+  padding: 0 !important;
+}
+
+/* Pastdagi "Darsni boshlash / Bugun dars yo'q ..." tugmasi `position: fixed` —
+   oxirgi o'quvchi qatorlari uning ortiga kirib qolmasligi uchun joy qoldiramiz
+   (faqat tugma ko'ringanda). Specificity `.container.attendance-container`
+   (0,2,0) dan yuqori bo'lishi uchun `.has-lesson-controls` qo'shildi. */
+.container.attendance-container.has-lesson-controls {
+  padding-bottom: 110px !important;
+}
+
+/* Jadval juda "kattalashib" (chekkalarga yopishib) ketmasligi uchun —
+   ikki tomondan 100px oraliq (shartnoma yaratish sahifasidagi kabi,
+   bu `.container`ning odatiy 50px'idan farqli). `.container.attendance-container`
+   (specificity 0,2,0) yuqoridagi `.attendance-container`ning `margin-left`/`padding`
+   qoidalarini (0,1,0) bosib o'tadi — ikkalasi ham !important bo'lgani uchun
+   specificity hal qiluvchi omil. */
+.container.attendance-container {
+  margin-left: auto !important;
+  padding-left: var(--page-gutter, 20px) !important;
+  padding-right: var(--page-gutter, 20px) !important;
+}
+
+@media (max-width: 1400px) {
+  .container.attendance-container {
+    padding-left: var(--page-gutter, 20px) !important;
+    padding-right: var(--page-gutter, 20px) !important;
+  }
+}
+
+/* ===== HEADER ===== */
+/* Guruh nomi — davomat jadvali qaysi guruhga tegishli ekanini ko'rsatadi.
+   Bosilганда guruh tanlash ro'yxatiga qaytaradi. */
+.attendance-group-bar {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+  padding: 8px 16px !important;
+  background: #fff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  font-family: noto-b, sans-serif !important;
+  font-size: 15px !important;
+  color: var(--primary-color) !important;
+  cursor: pointer !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.attendance-group-bar:hover {
+  background: #fff7ec !important;
+}
+
+.attendance-group-bar__back {
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+
+.attendance-group-bar__count {
+  font-family: noto-r, sans-serif !important;
+  opacity: 0.7 !important;
+}
+
+.attendance-header {
+  background: var(--primary-color) !important;
+  border-radius: 16px 16px 0 0 !important;
+  padding: 20px 50px !important;
+  margin-bottom: 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 100px !important;
+}
+
+.attendance-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 30px !important;
+  flex-wrap: nowrap !important;
+}
+
+.year-selector {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: white !important;
+  padding: 6px 12px !important;
+  border-radius: 50px !important;
+  border: none !important;
+  box-shadow: var(--card-shadow) !important;
+  flex-shrink: 0 !important;
+}
+
+.year-btn {
+  background: var(--primary-color) !important;
+  color: white !important;
+  border: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: bold !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+.year-display {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  min-width: 50px !important;
+  text-align: center !important;
+}
+
+.month-pills {
+  max-width: 550px !important;
+  display: flex !important;
+  gap: 5px !important;
+  flex-wrap: wrap !important;
+  overflow-x: auto !important;
+  flex: 1 !important;
+  padding-bottom: 2px !important;
+}
+
+.month-pills::-webkit-scrollbar {
+  height: 3px !important;
+}
+
+.month-pills::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-radius: 4px !important;
+}
+
+.month-pill {
+  padding: 5px 14px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  background: transparent !important;
+  color: white !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.month-pill:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.month-pill.active {
+  background: white !important;
+  color: var(--primary-color) !important;
+  border-color: white !important;
+  font-weight: 700 !important;
+}
+
+/* ===== LEGEND ===== */
+.attendance-legend {
+  display: flex !important;
+  gap: 16px !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+}
+
+.legend-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 17px !important;
+  font-family: noto-b !important;
+  color: white !important;
+}
+
+.legend-dot {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+}
+
+.dot-present {
+  background: var(--present-color) !important;
+}
+.dot-absent {
+  background: var(--absent-color) !important;
+}
+.dot-late {
+  background: var(--late-color) !important;
+}
+.dot-reason {
+  background: var(--reason-absence-color) !important;
+}
+.dot-empty {
+  background: #d0d0d0 !important;
+}
+
+/* ===== DESKTOP TABLE ===== */
+.desktop-table-container {
+  background: white !important;
+  border-radius: 0 0 12px 12px !important;
+  border: 1px solid var(--border-color) !important;
+  overflow-x: auto !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* Sichqoncha bilan "ushlab surish" (jadval keng bo'lganda) — `useDragScroll`. */
+.desktop-table-container.is-scrollable {
+  cursor: grab;
+}
+
+.desktop-table-container.is-drag-scrolling {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.attendance-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: auto !important;
+  display: table !important;
+}
+
+.attendance-table thead {
+  display: table-header-group !important;
+}
+
+.attendance-table tbody {
+  display: table-row-group !important;
+}
+
+.attendance-table thead tr,
+.attendance-table tbody tr {
+  display: table-row !important;
+}
+
+.attendance-table thead tr {
+  background: #e6e6e6 !important;
+}
+
+/* ===== HEADER CELLS ===== */
+.student-col-header {
+  display: table-cell !important;
+  padding: 12px 16px !important;
+  text-align: left !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  color: #003366 !important;
+  min-width: 240px !important;
+  border-bottom: 2px solid #d9d9d9 !important;
+  position: sticky !important;
+  top: 0 !important;
+  background: #e6e6e6 !important;
+  z-index: 10 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.attendance-col-header {
+  display: table-cell !important;
+  padding: 8px 4px !important;
+  text-align: center !important;
+  color: #003366 !important;
+  border-bottom: 2px solid #d9d9d9 !important;
+  position: sticky !important;
+  top: 0 !important;
+  background: #e6e6e6 !important;
+  z-index: 10 !important;
+  min-width: 44px !important;
+  vertical-align: middle !important;
+}
+
+.balance-col-header {
+  display: table-cell !important;
+  padding: 12px 16px !important;
+  text-align: right !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: #003366 !important;
+  min-width: 140px !important;
+  border-bottom: 2px solid #d9d9d9 !important;
+  position: sticky !important;
+  top: 0 !important;
+  background: #e6e6e6 !important;
+  z-index: 10 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.weekday-header {
+  color: var(--weekdays-text-color) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+.date-header {
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+/* ===== BODY ROWS ===== */
+.attendance-table tbody tr {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.attendance-table tbody tr:hover {
+  background: #00336617 !important;
+}
+
+/* ===== BODY CELLS ===== */
+.student-info-cell {
+  display: table-cell !important;
+  padding: 10px 16px !important;
+  min-width: 240px !important;
+  vertical-align: middle !important;
+}
+
+.student-info-inner {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+
+.avatar {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  background: #eee !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.student-text {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.student-name {
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  color: var(--text-color) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+
+.student-phone {
+  font-weight: 400 !important;
+  font-size: 12px !important;
+  color: var(--weekdays-text-color) !important;
+  display: block !important;
+}
+
+.status-badge {
+  padding: 2px 8px !important;
+  border-radius: 5px !important;
+  border: 1px solid !important;
+  font-size: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+.status-aktiv {
+  border-color: var(--present-color) !important;
+  color: var(--present-color) !important;
+  background: #f0fff0 !important;
+}
+
+.status-noaktiv {
+  border-color: var(--absent-color) !important;
+  color: var(--absent-color) !important;
+  background: #fffafa !important;
+}
+
+.status-frozen {
+  border-color: #3f88c9 !important;
+  color: #3f88c9 !important;
+  background: #f0f7ff !important;
+}
+
+.status-dropped {
+  border-color: var(--absent-color) !important;
+  color: var(--absent-color) !important;
+  background: #fffafa !important;
+}
+
+.status-graduated {
+  border-color: #8b5cf6 !important;
+  color: #8b5cf6 !important;
+  background: #f7f5ff !important;
+}
+
+/* ===== ATTENDANCE CELL ===== */
+.attendance-cell {
+  display: table-cell !important;
+  padding: 8px 4px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* ===== BALANCE CELL ===== */
+.balance-info {
+  display: table-cell !important;
+  padding: 10px 16px !important;
+  text-align: right !important;
+  min-width: 140px !important;
+  vertical-align: middle !important;
+}
+
+/* ===== ATTENDANCE DOT ===== */
+.attendance-dot {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+  cursor: pointer !important;
+  transition: transform 0.1s !important;
+  font-weight: bold !important;
+  font-size: 13px !important;
+  color: white !important;
+  flex-shrink: 0 !important;
+}
+
+.attendance-dot:hover {
+  transform: scale(1.12) !important;
+}
+
+.attendance-dot.dot-late {
+  color: #000 !important;
+}
+
+.grade-value {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+.id-text {
+  color: var(--present-color) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+
+.last-payment {
+  color: #666 !important;
+  font-size: 12px !important;
+}
+
+.balance-text {
+  font-weight: bold !important;
+  font-size: 13px !important;
+}
+
+.balance-red {
+  color: var(--absent-color) !important;
+}
+.balance-green {
+  color: var(--present-color) !important;
+}
+
+/* ===== MOBILE CARDS ===== */
+.mobile-cards {
+  display: none !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  margin-bottom: 80px !important;
+}
+
+.student-card {
+  background: white !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--card-shadow) !important;
+  overflow: hidden !important;
+}
+
+.card-header {
+  background: var(--primary-color) !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  color: white !important;
+}
+
+.card-header .student-name {
+  color: white !important;
+}
+.card-header .student-phone {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.card-body {
+  padding: 12px !important;
+}
+
+.card-attendance-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  overflow-x: auto !important;
+  gap: 10px !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px solid #eee !important;
+}
+
+.card-day-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-width: 32px !important;
+}
+
+.card-weekday {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: var(--weekdays-text-color) !important;
+  display: block !important;
+  text-align: center !important;
+}
+
+.card-date {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  display: block !important;
+  text-align: center !important;
+}
+
+.card-footer {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 8px 0 !important;
+  font-size: 13px !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+
+/* ===== POPOVER (sa- prefiks: global .popover-overlay / .attendance-popover bilan
+   to'qnashmasin; z-index sidebar/header 1000 dan ustun bo'lishi kerak) ===== */
+.sa-popover-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 10000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.sa-attendance-popover {
+  position: relative !important;
+  top: unset !important;
+  left: unset !important;
+  transform: none !important;
+  margin-top: 0 !important;
+  background: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2) !important;
+  padding: 20px !important;
+  width: 280px !important;
+  border: 1px solid #eee !important;
+  z-index: 10001 !important;
+}
+
+.sa-popover-section {
+  margin-bottom: 16px !important;
+}
+
+.sa-popover-title {
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  margin-bottom: 10px !important;
+  display: block !important;
+}
+
+.sa-davomat-options {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.sa-option-btn {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  border: 1px solid #eee !important;
+  border-radius: 15px !important;
+  background: white !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  text-align: left !important;
+}
+
+.sa-option-btn:hover {
+  background: #f5f5f5 !important;
+}
+
+.sa-option-btn.active {
+  border-color: var(--primary-color) !important;
+  background: rgba(254, 145, 0, 0.05) !important;
+}
+
+/* Baho: 1–5 tugmalari + «Bahosiz» (User ilovasidagi davomat oynasi bilan bir xil mantiq) */
+.sa-grade-btns {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.sa-grade-btn {
+  min-width: 38px !important;
+  height: 38px !important;
+  padding: 0 4px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: var(--color-primary, #003366) !important;
+  font-family: noto-b, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+}
+
+.sa-grade-btn:hover {
+  background: #f5f5f5 !important;
+}
+
+.sa-grade-btn.active {
+  border-color: var(--primary-color) !important;
+  background: var(--primary-color) !important;
+  color: #fff !important;
+}
+
+.sa-grade-btn--none {
+  padding: 0 10px !important;
+  font-family: noto-m, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  color: #475569 !important;
+}
+
+.sa-grade-btn--none.active {
+  border-color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+.sa-grade-hint {
+  font-weight: 400 !important;
+  font-size: 12px !important;
+  color: #64748b !important;
+}
+
+.sa-grade-hint--block {
+  display: block !important;
+  margin-top: 6px !important;
+  line-height: 1.4 !important;
+}
+
+.sa-reason-field {
+  width: 100% !important;
+  padding: 8px !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 15px !important;
+  margin-top: 8px !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+}
+
+.sa-popover-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+  justify-content: flex-end !important;
+}
+
+.sa-pop-cancel {
+  background: #fff !important;
+  border: 1px solid var(--border-color) !important;
+  padding: 8px 16px !important;
+  border-radius: 15px !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+}
+
+.sa-pop-cancel:hover {
+  background: #f5f5f5 !important;
+}
+
+.sa-pop-save {
+  /* Sahifaning o'z --primary-color (to'q sarg'ish) emas — Saqlash tugmasi
+     butun ilova bo'ylab yagona ko'k-lojuvard rangda bo'lishi kerak. */
+  background: #003366 !important;
+  color: white !important;
+  border: none !important;
+  padding: 8px 16px !important;
+  border-radius: 15px !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+}
+
+.sa-pop-save:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* ===== LESSON CONTROL ===== */
+.lesson-control-fixed {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  background: white !important;
+  padding: 12px 20px !important;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  z-index: 90 !important;
+}
+
+.lesson-btn {
+  padding: 14px 28px !important;
+  border-radius: 15px !important;
+  border: none !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 220px !important;
+  justify-content: space-between !important;
+}
+
+.btn-start {
+  background: var(--primary-color) !important;
+  color: white !important;
+}
+.btn-end {
+  background: var(--absent-color) !important;
+  color: white !important;
+}
+.btn-disabled {
+  background: #d5dae0 !important;
+  color: #6b7280 !important;
+  cursor: not-allowed !important;
+  justify-content: center !important;
+}
+
+/* Dars boshlanmagan bo'lsa kataklar bosilmasligini bildiradi */
+.attendance-cell.cell-locked .attendance-dot {
+  cursor: not-allowed !important;
+}
+.attendance-cell.cell-locked .attendance-dot:hover {
+  transform: none !important;
+}
+
+/* ===== MODAL ===== */
+.modal-centered-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 10000 !important;
+}
+
+.start-lesson-modal {
+  background: white !important;
+  padding: 30px !important;
+  border-radius: 20px !important;
+  text-align: center !important;
+  max-width: 400px !important;
+  width: 90% !important;
+}
+
+.start-modal-btn {
+  background: var(--primary-color) !important;
+  color: white !important;
+  border: none !important;
+  padding: 12px 40px !important;
+  border-radius: 15px !important;
+  font-weight: 700 !important;
+  margin-top: 20px !important;
+  cursor: pointer !important;
+  font-size: 15px !important;
+}
+
+.start-modal-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+.start-topic-field {
+  text-align: left !important;
+  margin-top: 16px !important;
+}
+
+.start-lesson-time {
+  font-family: noto-b !important;
+  font-size: 15px !important;
+  color: var(--primary-color) !important;
+  margin-bottom: 6px !important;
+}
+
+.end-field-label {
+  display: block !important;
+  font-family: noto-sb !important;
+  font-size: 13px !important;
+  margin: 12px 0 6px !important;
+}
+
+.end-field-input {
+  width: 100% !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 15px !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+}
+
+/* ===== GROUP SELECTOR ===== */
+.group-selector-wrap {
+  /* Chap-o'ng "havo" boshqa sahifalar bilan bir xil (100px) — guruh
+     tanlangач ko'rinadigan `.attendance-container container` allaqачон
+     shunday. Vertikal 2rem saqlanadi. */
+  padding: 2rem var(--page-gutter) !important;
+}
+
+.group-selector-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 1.5rem !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+
+.group-selector-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #003366 !important;
+  margin: 0 !important;
+}
+
+.group-selector-search {
+  padding: 8px 16px !important;
+  border: 1.5px solid #e2eaf4 !important;
+  border-radius: 15px !important;
+  font-size: 14px !important;
+  min-width: 220px !important;
+  outline: none !important;
+}
+
+.group-selector-search:focus {
+  border-color: #fe9100 !important;
+}
+
+.group-cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+  gap: 20px !important;
+}
+
+/* ===== GROUP CARD ===== */
+.group-card {
+  background: #fff !important;
+  border-radius: 16px !important;
+  border: 1.5px solid #e2eaf4 !important;
+  box-shadow: 0 2px 12px 0 rgba(63, 136, 201, 0.07) !important;
+  padding: 18px 20px 14px 20px !important;
+  max-width: 520px !important;
+  cursor: pointer !important;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s,
+    transform 0.15s !important;
+  outline: none !important;
+  position: relative !important;
+}
+
+.group-card:hover,
+.group-card:focus {
+  box-shadow: 0 6px 24px 0 rgba(63, 136, 201, 0.15) !important;
+  border-color: #3f88c9 !important;
+  transform: translateY(-2px) !important;
+}
+
+.group-card__header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 16px !important;
+}
+
+.group-card__title {
+  font-size: 17px !important;
+  font-family: noto-b !important;
+  color: #003366 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.group-card__date-badge {
+  background: #f0f7ff !important;
+  color: #3f88c9 !important;
+  border: 1.5px solid #c8e0f7 !important;
+  border-radius: 8px !important;
+  padding: 3px 12px !important;
+  font-size: 13px !important;
+  font-family: noto-sb !important;
+  white-space: nowrap !important;
+}
+
+.group-card__grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px 12px !important;
+}
+
+.group-card__item {
+  background: #fff8f0 !important;
+  border-radius: 10px !important;
+  padding: 9px 12px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  min-height: 54px !important;
+}
+
+.group-card__item-icon {
+  width: 30px !important;
+  height: 30px !important;
+  background: #ffe5c2 !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  color: #fe9100 !important;
+  font-size: 14px !important;
+  margin-top: 1px !important;
+}
+
+.group-card__item-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+}
+
+.group-card__item-label {
+  font-size: 10px !important;
+  font-family: noto-b !important;
+  color: #a0aec0 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.2 !important;
+  display: block !important;
+}
+
+.group-card__item-value {
+  font-size: 13px !important;
+  font-family: noto-b !important;
+  color: #1a202c !important;
+  line-height: 1.3 !important;
+  display: block !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .attendance-container {
+    margin-left: 0 !important;
+    padding: 0 0 100px 0 !important;
+  }
+
+  /* Yuqoridagi 100px/40px oraliq qoidasi mobil kenglikda ham ustun bo'lmasligi
+     uchun (specificity 0,2,0 > 0,1,0) — mobilda to'liq kenglikka qaytaramiz. */
+  .container.attendance-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 100px !important;
+  }
+
+  .attendance-header {
+    border-radius: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .desktop-table-container {
+    display: none !important;
+  }
+
+  .mobile-cards {
+    display: flex !important;
+    padding: 0 12px !important;
+  }
+
+  .lesson-control-fixed {
+    flex-direction: column !important;
+    padding: 12px !important;
+    gap: 8px !important;
+  }
+
+  .lesson-btn {
+    width: 100% !important;
+    min-width: unset !important;
+    border-radius: 15px !important;
+  }
+
+  .sa-popover-overlay {
+    align-items: flex-end !important;
+  }
+
+  .sa-attendance-popover {
+    width: 100% !important;
+    border-radius: 20px 20px 0 0 !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+/* Bosh harfli avatar (1.9): tashqi ui-avatars.com rasmi o'rniga — o'quvchi ismi tashqariga yuborilmaydi. */
+.avatar.sa-initials {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #e4e4e4 !important;
+  color: #333;
+  font: 14px noto-m, sans-serif;
+  letter-spacing: 0.3px;
+}
+
+/* Guruhdagi holat: muzlatilgan kun (belgi yo'q) — qor belgisi; muzlatilgan / guruhdan chiqqan kun — bosib
+   belgilab bo'lmaydi, bo'sh doira xira (1.9, guruhdagi holat). */
+.attendance-dot.dot-frozen {
+  background: #e7f2fd !important;
+  color: #1d5fa8 !important;
+  font-size: 12px !important;
+}
+.attendance-dot.dot-frozen,
+.attendance-dot.dot-blocked {
+  cursor: not-allowed !important;
+}
+.attendance-dot.dot-frozen:hover,
+.attendance-dot.dot-blocked:hover {
+  transform: none !important;
+}
+.attendance-dot.dot-empty.dot-blocked {
+  opacity: 0.4 !important;
+}
+
+/* O'quvchi guruhda bo'lmagan kun (hali qo'shilmagan yoki chiqib ketgan): doira emas, «–». */
+.attendance-dot.dot-outside {
+  background: transparent !important;
+  color: #a3aab5 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+.attendance-dot.dot-outside:hover {
+  transform: none !important;
+}
+
+/* Sanali holat belgisi («Ko'chirilgan · 16.12») ism yoniga sig'masa — ostiga, ism tagidan tushadi. */
+.student-info-cell .student-info-inner {
+  flex-wrap: wrap !important;
+  row-gap: 4px !important;
+}
+.student-info-cell .student-text {
+  min-width: 100px !important;
+  max-width: calc(100% - 48px) !important;
+  text-align: left !important;
+}
+.student-info-cell .status-badge.is-dated {
+  flex: 0 0 auto;
+  order: 1;
+  margin-left: 48px;
+}
+.student-info-cell:has(.is-dated) .student-text {
+  flex-basis: calc(100% - 48px) !important;
+}
